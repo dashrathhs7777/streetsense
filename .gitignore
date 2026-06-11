@@ -7,7 +7,6 @@ data/*.npy
 # Trained models and exports
 models/*.h5
 models/*.keras
-models/*.tflite
 
 # Evaluation outputs
 results/*.png

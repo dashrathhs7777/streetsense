@@ -1,0 +1,12 @@
+# StreetSense Streamlit theme — keeps the app chrome in sync with the dark
+# Plotly charts so the UI reads as one designed surface.
+
+[theme]
+base = "dark"
+primaryColor = "#6C63FF"
+backgroundColor = "#0d0d1f"
+secondaryBackgroundColor = "#171730"
+textColor = "#e2e8f0"
+
+[server]
+maxUploadSize = 50

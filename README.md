@@ -26,6 +26,9 @@ original ML contribution. Classes: `siren`, `car_horn`, `glass_breaking`,
 ```
 src/        importable pipeline modules (config, data, embeddings, augment,
             model, train, evaluate, export_tflite)
+src/ui/     shared frontend layer (theme, cached loaders, components)
+app_pages/  one module per Streamlit page (overview, predict, pipeline, …)
+app.py      unified Streamlit app entry point
 scripts/    download_data.py (clone ESC-50), run_pipeline.py (end-to-end)
 notebooks/  streetsense_training.ipynb (the Colab deliverable)
 data/       ESC-50 dataset + generated .npy embeddings (gitignored)
@@ -43,6 +46,23 @@ python scripts/run_pipeline.py           # extract → split → train → evalu
 
 The first run downloads YAMNet from TF Hub (~17MB) and extracts embeddings for
 all 2000 clips (slowest step; cached to `data/X_embeddings.npy`).
+
+## Interactive app
+
+```bash
+streamlit run app.py
+```
+
+One dark-themed app with two sidebar sections:
+
+- **Explore** — Overview, Predict & Explore (upload a WAV), Pipeline
+  Walkthrough, 3D Embedding Space, Real-Time Detection (microphone)
+- **Results** — Model Results, Experiment Comparison, YAMNet vs Dense Head,
+  Overfitting Check
+
+A global sidebar toggle switches every prediction page between the Dense head
+and the LSTM head. (`dashboard.py` is a deprecated alias that opens the same
+app.)
 
 ## Quick start (Colab)
 

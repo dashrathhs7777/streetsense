@@ -11,3 +11,12 @@ numpy
 pandas
 matplotlib
 tqdm               # progress bars for the embedding extraction loop
+
+# Frontend (streamlit run app.py)
+streamlit
+plotly
+sounddevice        # real-time microphone capture (local, no browser hop)
+
+# Web inference API (uvicorn server.api:app --port 8000) for web/
+fastapi
+uvicorn

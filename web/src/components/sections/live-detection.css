@@ -1,0 +1,329 @@
+.live-panel {
+  padding: 2rem;
+}
+
+/* ── controls row ──────────────────────────────────────────────────── */
+.live-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.live-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.6rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+.live-toggle:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.live-toggle.is-live {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.live-toggle.is-live:hover {
+  background: var(--danger);
+  color: var(--bg);
+}
+
+.live-toggle .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-toggle.is-live .dot {
+  animation: rec-blink 1.2s steps(2) infinite;
+}
+
+@keyframes rec-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* segmented model switch */
+.model-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.model-switch button {
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.model-switch button.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.model-switch button:disabled {
+  opacity: 0.45;
+}
+
+.live-status-text {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.live-status-text .ok {
+  color: var(--text);
+}
+
+.live-status-text .bad {
+  color: var(--danger);
+}
+
+/* spinner for model loading */
+.spin {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 0.45rem;
+  vertical-align: -1px;
+  border: 1.5px solid var(--border-strong);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── live body ─────────────────────────────────────────────────────── */
+.live-body {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem;
+  padding-top: 1.8rem;
+}
+
+@media (max-width: 880px) {
+  .live-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* verdict */
+.verdict {
+  padding: 1.6rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+.verdict.is-threat {
+  border-color: var(--danger);
+}
+
+.verdict .verdict-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.verdict .verdict-value {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.verdict.is-threat .verdict-value {
+  color: var(--danger);
+  animation: rec-blink 0.9s steps(2) infinite;
+}
+
+.verdict .verdict-meta {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* equalizer — real mic spectrum */
+.live-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  margin-top: 1.4rem;
+}
+
+.live-eq .bar {
+  flex: 1;
+  height: 100%;
+  background: var(--border-strong);
+  border-radius: 2px 2px 0 0;
+  transform: scaleY(0.05);
+  transform-origin: bottom;
+}
+
+.verdict.is-threat ~ .live-eq .bar,
+.live-eq.is-threat .bar {
+  background: var(--danger);
+}
+
+/* probabilities */
+.prob-list {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.prob-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 48px;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+}
+
+.prob-row .name {
+  color: var(--muted);
+}
+
+.prob-row.is-top .name {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prob-row .track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.prob-row .fill {
+  height: 100%;
+  background: var(--text);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.prob-row.is-danger .fill {
+  background: var(--danger);
+}
+
+.prob-row .pct {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* ── last-10-seconds card strip ────────────────────────────────────── */
+.history {
+  margin-top: 2rem;
+}
+
+.history .history-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+.history-strip {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .history-strip {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.tick-card {
+  padding: 0.6rem 0.4rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--panel-2);
+  transition: border-color 0.3s ease;
+}
+
+.tick-card.is-empty {
+  opacity: 0.35;
+}
+
+.tick-card.is-danger {
+  border-color: var(--danger);
+}
+
+.tick-card .cls {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tick-card.is-danger .cls {
+  color: var(--danger);
+}
+
+.tick-card .conf {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tick-card .when {
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  color: var(--faint);
+}
+
+/* offline / idle notice */
+.live-notice {
+  padding: 1.6rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.live-notice code {
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel-2);
+  font-size: 0.8rem;
+  color: var(--text);
+}

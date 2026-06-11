@@ -1,0 +1,213 @@
+/* ════════════════════════════════════════════════════════════════════
+   AUDIO AURA — design system (minimal monochrome)
+   Black canvas, white type, hairline borders. Color is reserved for
+   one thing only: --danger flags a live emergency detection.
+   Class names kept from v1 (.glass, .neon-btn, …) so components are
+   restyled purely from here.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg: #0a0a0a;
+  --panel: #111113;
+  --panel-2: #161618;
+  --border: #232326;
+  --border-strong: #3a3a40;
+
+  --text: #f5f5f4;
+  --muted: #8a8a93;
+  --faint: #55555e;
+
+  --danger: #ff3b30;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Typography
+   ════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.section-kicker {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  margin: 0.7rem 0 1rem;
+}
+
+/* monochrome stand-ins for the old neon utilities */
+.neon-text {
+  color: var(--text);
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, #ffffff 30%, #6e6e78 110%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Surfaces
+   ════════════════════════════════════════════════════════════════════ */
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.glass:hover {
+  border-color: var(--border-strong);
+}
+
+.glow-edge {
+  position: relative;
+  overflow: hidden;
+}
+.glow-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Button
+   ════════════════════════════════════════════════════════════════════ */
+
+.neon-btn {
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.neon-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   Layout
+   ════════════════════════════════════════════════════════════════════ */
+
+.section {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(5rem, 12vh, 8rem) 1.5rem;
+}
+
+/* ── custom cursor (subtle monochrome ring) ────────────────────────── */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--text);
+}
+
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(245, 245, 244, 0.4);
+  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.cursor-ring.is-hovering {
+  width: 52px;
+  height: 52px;
+  border-color: rgba(245, 245, 244, 0.9);
+  background: rgba(245, 245, 244, 0.06);
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001s !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}
