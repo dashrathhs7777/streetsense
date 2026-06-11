@@ -1,0 +1,13 @@
+# StreetSense — emergency sound detection (YAMNet transfer learning)
+# Pinned loosely; tested on Python 3.10 / Colab.
+
+tensorflow>=2.10
+tensorflow-hub
+librosa
+soundfile          # librosa backend for reading/writing wav
+scikit-learn
+audiomentations
+numpy
+pandas
+matplotlib
+tqdm               # progress bars for the embedding extraction loop

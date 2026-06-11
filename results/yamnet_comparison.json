@@ -1,0 +1,32 @@
+{
+  "siren": {
+    "yamnet_rule_acc": 100.0,
+    "dense_head_acc": 100.0,
+    "n_samples": 6
+  },
+  "car_horn": {
+    "yamnet_rule_acc": 83.3,
+    "dense_head_acc": 83.3,
+    "n_samples": 6
+  },
+  "glass_breaking": {
+    "yamnet_rule_acc": 100.0,
+    "dense_head_acc": 100.0,
+    "n_samples": 6
+  },
+  "clock_alarm": {
+    "yamnet_rule_acc": 83.3,
+    "dense_head_acc": 83.3,
+    "n_samples": 6
+  },
+  "ambient": {
+    "yamnet_rule_acc": 89.1,
+    "dense_head_acc": 100.0,
+    "n_samples": 276
+  },
+  "_overall": {
+    "yamnet_rule_acc": 89.3,
+    "dense_head_acc": 99.3,
+    "n_samples": 300
+  }
+}

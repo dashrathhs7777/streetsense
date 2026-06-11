@@ -1,0 +1,11 @@
+                precision    recall  f1-score   support
+
+         siren       1.00      1.00      1.00         6
+      car_horn       1.00      0.83      0.91         6
+glass_breaking       1.00      1.00      1.00         6
+   clock_alarm       1.00      0.83      0.91         6
+       ambient       0.99      1.00      1.00       276
+
+      accuracy                           0.99       300
+     macro avg       1.00      0.93      0.96       300
+  weighted avg       0.99      0.99      0.99       300

@@ -1,0 +1,32 @@
+# Datasets and generated artifacts — never commit these (large / reproducible)
+data/ESC-50/
+data/ambient_noise/*
+!data/ambient_noise/.gitkeep
+data/*.npy
+
+# Trained models and exports
+models/*.h5
+models/*.keras
+models/*.tflite
+
+# Evaluation outputs
+results/*.png
+results/*.txt
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
