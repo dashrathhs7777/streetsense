@@ -1,0 +1,427 @@
+/* ── Model Analytics: architecture pipeline + accuracy diagrams ────── */
+
+.ana-block {
+  margin-top: 3.5rem;
+}
+
+.ana-block-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+}
+
+.ana-block-title h3 {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.ana-block-title span {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   1. Architecture pipeline
+   ════════════════════════════════════════════════════════════════════ */
+
+.arch-switch {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 1.6rem;
+}
+
+.arch-switch button {
+  padding: 0.55rem 1.3rem;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.arch-switch button.is-active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.arch-flow {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  padding: 1.6rem 1.2rem 2rem;
+}
+
+@media (max-width: 900px) {
+  .arch-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.arch-node {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 0.9rem 0.9rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.arch-node:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+}
+
+.arch-node.is-frozen {
+  border-style: dashed;
+}
+
+.arch-node.is-out {
+  border-color: var(--border-strong);
+  background: var(--panel);
+}
+
+.arch-node .node-label {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.arch-node .node-sub {
+  margin-top: 0.25rem;
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.arch-node .node-shape {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.16rem 0.55rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arch-node .node-tag {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.1rem 0.55rem;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--muted);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.arch-node.is-trained-zone .node-tag {
+  background: var(--text);
+}
+
+/* connector between nodes */
+.arch-link {
+  position: relative;
+  z-index: 0;
+  align-self: center;
+  width: 2.4rem;
+  min-width: 1.4rem;
+  height: 1px;
+  background: var(--border-strong);
+  flex: 0 0 auto;
+}
+
+.arch-link::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+@media (max-width: 900px) {
+  .arch-link {
+    align-self: center;
+    width: 1px;
+    height: 1.6rem;
+  }
+  .arch-link::after {
+    right: 50%;
+    top: auto;
+    bottom: -1px;
+    transform: translateX(50%) rotate(135deg);
+  }
+}
+
+/* the inference pulse traveling through the pipeline */
+.arch-pulse {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 10px rgba(245, 245, 244, 0.9), 0 0 26px rgba(245, 245, 244, 0.4);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .arch-pulse {
+    display: none;
+  }
+}
+
+.arch-note {
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--faint);
+  text-align: center;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   2. Confusion matrix heatmap
+   ════════════════════════════════════════════════════════════════════ */
+
+.ana-duo {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .ana-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cm-wrap {
+  padding: 1.6rem;
+}
+
+.cm-grid {
+  display: grid;
+  grid-template-columns: auto repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 1rem;
+}
+
+.cm-corner,
+.cm-collabel,
+.cm-rowlabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  padding: 0.3rem 0.2rem;
+}
+
+.cm-rowlabel {
+  justify-content: flex-end;
+  padding-right: 0.6rem;
+}
+
+.cm-cell {
+  position: relative;
+  aspect-ratio: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--faint);
+  background: transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+  cursor: default;
+}
+
+.cm-cell.is-diag {
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.cm-cell.is-err {
+  background: rgba(255, 59, 48, 0.85);
+  border-color: var(--danger);
+  color: #fff;
+  font-weight: 600;
+}
+
+.cm-cell:hover {
+  transform: scale(1.08);
+  border-color: var(--border-strong);
+  z-index: 2;
+}
+
+/* dim siblings when one cell is hovered */
+.cm-grid:hover .cm-cell:not(:hover) {
+  opacity: 0.45;
+}
+
+/* glass tooltip */
+.cm-cell::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgba(17, 17, 19, 0.92);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 5;
+}
+
+.cm-cell:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cm-caption {
+  margin-top: 1rem;
+  font-size: 0.74rem;
+  color: var(--faint);
+}
+
+.cm-caption .err-key {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 0 0.3rem 0 0;
+  border-radius: 2px;
+  background: var(--danger);
+  vertical-align: -1px;
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   3. Baseline vs trained comparison bars
+   ════════════════════════════════════════════════════════════════════ */
+
+.cmp-wrap {
+  padding: 1.6rem;
+}
+
+.cmp-legend {
+  display: flex;
+  gap: 1.4rem;
+  margin: 0.4rem 0 1.4rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.cmp-legend i {
+  display: inline-block;
+  width: 18px;
+  height: 4px;
+  margin-right: 0.45rem;
+  border-radius: 2px;
+  vertical-align: 2px;
+}
+
+.cmp-row {
+  margin-bottom: 1.15rem;
+}
+
+.cmp-row.is-overall {
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+
+.cmp-row .cmp-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.cmp-row.is-overall .cmp-label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.cmp-gap {
+  font-size: 0.68rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.cmp-track {
+  position: relative;
+  height: 7px;
+  margin-bottom: 4px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.cmp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 3px;
+}
+
+.cmp-fill.is-rules {
+  background: var(--border-strong);
+}
+
+.cmp-fill.is-trained {
+  background: var(--text);
+}
+
+.cmp-vals {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.68rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-vals .v-trained {
+  color: var(--text);
+}
