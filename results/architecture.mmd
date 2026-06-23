@@ -1,0 +1,50 @@
+%% StreetSense system architecture — editable Mermaid source.
+%% Paste into https://mermaid.live or any Mermaid-capable Markdown viewer.
+flowchart LR
+    subgraph DATA["1 · Data layer"]
+        ESC["ESC-50<br/>2000 clips · 5s · 44.1kHz"]
+        LOAD["load_audio()<br/>16kHz mono · pad/trim 5s"]
+        MAP["label mapping<br/>4 emergency + ambient"]
+        NPY[("cached .npy<br/>X_embeddings · X_frames · y")]
+        ESC --> LOAD --> MAP --> NPY
+    end
+
+    subgraph YAM["2 · Frozen feature extraction"]
+        YAMNET["YAMNet (TF Hub, frozen)<br/>audio → (frames,1024)"]
+        POOL["mean-pool → (1024,)"]
+        SEQ["frame seq → (10,1024)"]
+        YAMNET --> POOL
+        YAMNET --> SEQ
+    end
+
+    subgraph TRAIN["3 · Offline training (run once)"]
+        SPLIT["split_data()<br/>stratified 70/15/15"]
+        DENSE["Dense head<br/>256→128→5 · ~296k"]
+        LSTM["LSTM head<br/>LSTM128→64→5 · ~599k"]
+        CBK["fit + EarlyStopping<br/>+ ReduceLROnPlateau"]
+        EVAL["evaluate<br/>report · confusion · ROC"]
+        SPLIT --> DENSE --> CBK
+        SPLIT --> LSTM --> CBK
+        CBK --> EVAL
+    end
+
+    subgraph ART["4 · Model artifacts"]
+        HDENSE["emergency_detector<br/>.h5 / .tflite"]
+        HLSTM["emergency_detector_lstm<br/>.h5 / .tflite"]
+    end
+
+    subgraph SERVE["5 · Serving & frontend"]
+        APP["Streamlit app.py<br/>9 pages"]
+        RT["Real-Time page<br/>sounddevice → 5s buffer<br/>VAD → prepare_buffer"]
+        API["FastAPI server<br/>/predict · /health"]
+        USER(["Earphone user"])
+        APP --> RT --> API --> USER
+    end
+
+    MAP -->|raw audio| YAMNET
+    POOL --> SPLIT
+    SEQ --> SPLIT
+    CBK -->|save| HDENSE
+    CBK -->|save| HLSTM
+    HDENSE -->|load| SERVE
+    HLSTM -->|load| SERVE

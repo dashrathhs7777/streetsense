@@ -11,7 +11,7 @@
 > viva script). This document explains the *code and architecture*. Read the
 > rationale doc for "why the ML", read this one for "what the files are".
 >
-> **One honest framing note.** The ML pipeline (`src/`, `scripts/`, the notebook)
+> **One honest framing note.** The ML pipelin999e (`src/`, `scripts/`, the notebook)
 > was designed and built deliberately. The two frontends (`app.py` Streamlit
 > dashboard and the `web/` React site) and the real-time microphone integration
 > were built rapidly ("vibe coded") on top of that core. This report documents
